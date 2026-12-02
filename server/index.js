@@ -177,6 +177,6 @@ function devHint() {
   <body style="background:#1a120c;color:#e7d3a1;font-family:sans-serif;padding:40px">
   <h1>Server is up.</h1>
   <p>The client build is not in <code>client/dist</code> yet.</p>
-  <p>From the repo root run <code>npm run dev</code>, then open the Vite URL (port 5183).</p>
+  <p>From the repo root run <code>pnpm run dev</code>, then open the Vite URL (port 5183).</p>
   </body>`;
 }

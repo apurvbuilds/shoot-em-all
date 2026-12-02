@@ -11,13 +11,13 @@ The server is authoritative. It runs a 30 Hz loop, validates movement against th
 ## Play
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Open [http://localhost:5183](http://localhost:5183). Pick Terrorist or Counter-Terrorist. If you are the only human, a bot takes the other side so the round can be played.
 
-`npm start` builds the client and serves it from the Node process on port 3091.
+`pnpm start` builds the client and serves it from the Node process on port 3091.
 
 ## Layout
 
@@ -57,8 +57,8 @@ The Glock and USP are $400. The AK-47 is $2700 and one-taps a bare head. The M4A
 The client is a static Vite build. Netlify publishes `client/dist` from `netlify.toml`.
 
 ```bash
-npm run build --prefix client
-npx netlify deploy --prod --dir=client/dist
+pnpm --dir client run build
+pnpm exec netlify deploy --prod --dir=client/dist
 ```
 
 The authoritative server is the Node process in `server/`. `deploy/isolated-host.sh` builds it as a read-only container that publishes only to the existing reverse proxy, on a host-only port. Rebuild the client with `VITE_SERVER_URL` if that hostname changes.

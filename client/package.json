@@ -17,5 +17,6 @@
   },
   "allowScripts": {
     "esbuild@0.25.12": true
-  }
+  },
+  "packageManager": "pnpm@12.18.0"
 }

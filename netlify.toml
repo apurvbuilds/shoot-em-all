@@ -1,8 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
-  command = "npm ci --prefix client && npm run build --prefix client"
+  command = "pnpm --dir client install --frozen-lockfile && pnpm --dir client run build"
   publish = "client/dist"
 
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
+
+[build.environment]
+  PNPM_VERSION = "12.18.0"

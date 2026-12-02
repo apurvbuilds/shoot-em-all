@@ -3,8 +3,8 @@ services:
     name: shoot-em-all
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build --prefix client
-    startCommand: npm start --prefix server
+    buildCommand: npm install -g pnpm@12.18.0 && pnpm install --frozen-lockfile && pnpm --dir client run build
+    startCommand: pnpm --dir server start
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
