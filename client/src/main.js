@@ -126,7 +126,7 @@ socket.on("state", (snap) => {
 
 socket.on("connect_error", () => {
   const origin = serverOrigin() || "this host";
-  hud.toast(`Match server is not reachable at ${origin}. Run npm run dev for a local server.`);
+  hud.toast(`Match server is not reachable at ${origin}. Run pnpm run dev for a local server.`);
 });
 
 document.querySelectorAll(".team").forEach((btn) => {

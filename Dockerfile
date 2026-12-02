@@ -1,10 +1,10 @@
 FROM node:22-bookworm-slim
 
+RUN npm install -g pnpm@12.18.0
 WORKDIR /app
-COPY server/package.json server/package-lock.json server/
+COPY server/package.json server/pnpm-lock.yaml server/pnpm-workspace.yaml server/
 COPY shared shared
-RUN npm ci --omit=dev --prefix server \
-  && npm cache clean --force
+RUN pnpm --dir server install --frozen-lockfile --prod
 
 COPY server server
 ENV NODE_ENV=production

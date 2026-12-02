@@ -6,14 +6,15 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
-    "dev:server": "npm run dev --prefix server",
-    "dev:client": "npm run dev --prefix client",
-    "start": "npm run build --prefix client && npm start --prefix server",
+    "dev": "concurrently -n server,client -c blue,green \"pnpm --dir server run dev\" \"pnpm --dir client run dev\"",
+    "dev:server": "pnpm --dir server run dev",
+    "dev:client": "pnpm --dir client run dev",
+    "start": "pnpm --dir client run build && pnpm --dir server start",
     "test": "node scripts/selftest.mjs",
-    "postinstall": "npm install --prefix server && npm install --prefix client"
+    "postinstall": "pnpm --dir server install --frozen-lockfile && pnpm --dir client install --frozen-lockfile"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.18.0"
 }
